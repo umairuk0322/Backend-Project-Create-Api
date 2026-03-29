@@ -1,23 +1,32 @@
 const dotenv = require('dotenv')
 dotenv.config()
+// const mongoose = require('mongoose')
 const express = require('express')
 const users =require('./MOCK_DATA.json')
 const app = express()
 
-const mongoose = require('mongoose')
 
+// mongoose.connect(process.env.MONGO_URI).then(() => {
+//   console.log(`DB CONNECTED SUCCESSFULLY`)
+// }).catch(err=>{
+//   console.log(`ERROR IN DB CONNECTION ${err}`)
+// })
 
+// const userSchema = new mongoose.Schema({
+//   id:Number,
+//   first name:String,
+//   last name:String,
+//   Email:String,
+//   gender:String,
+//   job title:String,
 
-mongoose.connect(process.env.MONGO_URI).then(() => {
-  console.log(`DB CONNECTED SUCCESSFULLY`)
-}).catch(err=>{
-  console.log(`ERROR IN DB CONNECTION ${err}`)
-})
+// })
 
 app.get('/', (req, res) => {
   const html = `
   <ul>
-  ${users.map(user => `<li>${user.first_name}</li>`).join("")}
+  ${users.map(user => `<li>  ${user.id} - ${user.first_name} - ${user.last_name} - ${user.email} - ${user.gender} - ${user.Job_title} </li>`).join("")}
+  
   
   
   </ul>
